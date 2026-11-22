@@ -167,6 +167,8 @@ in
       recommendedGzipSettings = mkDefault true;
       recommendedProxySettings = mkDefault true;
 
+      upstreams.phpfpm-pvv-nettsiden.servers."unix:${config.services.phpfpm.pools."pvv-nettsiden".socket}" = { };
+
       virtualHosts."${cfg.domainName}" = {
         forceSSL = mkDefault cfg.useSSL;
         enableACME = mkDefault true;
@@ -179,7 +181,7 @@ in
           "~ \\.php$".extraConfig = ''
             include ${pkgs.nginx}/conf/fastcgi_params;
             fastcgi_param SCRIPT_FILENAME ${cfg.package}/share/php/pvv-nettsiden/www$fastcgi_script_name;
-            fastcgi_pass unix:${config.services.phpfpm.pools."pvv-nettsiden".socket};
+            fastcgi_pass phpfpm-pvv-nettsiden;
           '';
 
           # based on https://simplesamlphp.org/docs/stable/simplesamlphp-install.html#configuring-nginx
@@ -190,7 +192,7 @@ in
             extraConfig = ''
               location ~ ^/simplesaml/(?<phpfile>.+?\.php)(?<pathinfo>/.*)?$ {
                 include ${pkgs.nginx}/conf/fastcgi_params;
-                fastcgi_pass unix:${config.services.phpfpm.pools."pvv-nettsiden".socket};
+                fastcgi_pass phpfpm-pvv-nettsiden;
                 fastcgi_param SCRIPT_FILENAME ${cfg.package}/${cfg.package.passthru.simplesamlphpPath}/public/$phpfile;
 
                 # Must be prepended with the baseurlpath
