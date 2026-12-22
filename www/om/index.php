@@ -75,7 +75,7 @@ p {hyphens: auto;}
 
 	<p>Første steg for å bli medlem i PVV er å betale medlemskontingent.
 
-	<p>Medlemskontingenten er kr 50,00 per år. Det er også mulig å bli livstidsmedlem ved å betale kr 1024,00 én gang. Kontingent betales til konto <code lang="">8601.11.16916</code>. Betalingen Må merkes med NTNU brukernavn.
+	<p>Medlemskontingenten er kr 50,00 per år. Det er også mulig å bli livstidsmedlem ved å betale kr 1024,00 én gang. Kontingent betales til konto <code lang="">3626 11 98031</code>. Betalingen Må merkes med NTNU brukernavn.
 
 	<p>Det er mulig å betale for flere år samtidig ved å betale et helt multiplum av kr 50.
 
